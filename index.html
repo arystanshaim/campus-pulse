@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAMPUS PULSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap" rel="stylesheet" />
+<style>:root{--ink:#1a12b8;--paper:#e9e4ff;--coral:#ff4d3d;--sun:#ffd23f;--mint:#7be0c3;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.5 Onest,sans-serif}
+header{padding:28px 20px 0;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;max-width:1100px;margin:auto}
+h1{font:800 clamp(44px,10vw,104px)/.88 Unbounded,sans-serif;margin:0;letter-spacing:-.04em;color:var(--sun)}
+.ecg{display:block;width:100%;height:70px;margin-top:16px}
+.ecg path{fill:none;stroke:var(--coral);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+main{max-width:1100px;margin:auto;padding:12px 20px 80px}
+#auth{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+button{font:600 14px Onest,sans-serif;border:2px solid var(--paper);background:transparent;color:var(--paper);border-radius:999px;padding:9px 18px;cursor:pointer}
+button:hover{background:var(--paper);color:var(--ink)}
+button.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+button.on{background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+nav .hot{margin-left:auto}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:center;margin-bottom:28px}
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;border-radius:12px;border:2px solid var(--paper);background:var(--ink);color:var(--paper)}
+.sw{display:flex;gap:8px;align-items:center;white-space:nowrap}.sw input{width:auto}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px}
+.ticket{--c:var(--coral);position:relative;display:flex;background:var(--paper);color:var(--ink);border-radius:var(--r);cursor:pointer;min-height:170px;
+  -webkit-mask:radial-gradient(circle 11px at 96px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 96px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at 96px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 96px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket.sun{--c:var(--sun)}.ticket.mint{--c:var(--mint)}.ticket.pink{--c:#ff9ad5}
+.ticket:hover{transform:rotate(-1deg) translateY(-3px);transition:transform .15s}
+.stub{width:96px;flex:none;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:3px dotted var(--ink);border-radius:var(--r) 0 0 var(--r)}
+.stub b{font:800 38px/1 Unbounded,sans-serif}.stub span{font-weight:600;font-size:13px}
+.body{padding:16px 18px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.body h3{font:800 17px/1.2 Unbounded,sans-serif;margin:0;overflow-wrap:anywhere}
+.meta{font-size:14px;opacity:.85}
+.tag{align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600}
+.foot{margin-top:auto;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.stamp{position:absolute;right:10px;top:10px;transform:rotate(9deg);border:3px solid var(--coral);color:var(--coral);border-radius:8px;padding:0 8px;font:800 12px Unbounded,sans-serif;background:var(--paper)}
+.state{grid-column:1/-1;text-align:center;padding:50px 10px;font:500 20px Unbounded,sans-serif}
+.state p{font:400 16px Onest;margin:8px 0 16px}
+dialog{border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);color:var(--ink);width:min(520px,94vw);padding:24px}
+dialog::backdrop{background:#0a0660cc}
+dialog h2{font:800 22px Unbounded,sans-serif;margin:0 0 12px}
+dialog input,dialog select,dialog textarea{background:#fff;color:var(--ink);border-color:var(--ink);margin:4px 0 12px}
+dialog label{font-weight:600;font-size:14px}
+dialog button{border-color:var(--ink);color:var(--ink)}dialog button:hover{background:var(--ink);color:var(--paper)}
+dialog .hot{color:#fff;border-color:var(--coral)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.err{color:#b00020;font-weight:600;min-height:22px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--sun);color:var(--ink);padding:12px 22px;border-radius:999px;font-weight:600;transition:transform .25s;z-index:9}
+#toast.show{transform:translate(-50%,0)}#toast.bad{background:var(--coral);color:#fff}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.controls #q{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ecg path{stroke-dashoffset:0}}
+
+/* ===== Фон и атмосфера ===== */
+body{min-height:100vh;background-color:#1a12b8;
+  background-image:
+    radial-gradient(circle at 88% 6%,#ff4d3d99 0,#ff4d3d00 38%),
+    radial-gradient(circle at 4% 92%,#ffd23f66 0,#ffd23f00 36%),
+    radial-gradient(circle at 50% 50%,#3a2bff55 0,#3a2bff00 60%),
+    radial-gradient(#e9e4ff26 1.4px,transparent 1.6px);
+  background-size:auto,auto,auto,26px 26px;background-attachment:fixed}
+header{position:relative;padding-top:40px}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  border:3px dashed #ffd23f88;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{text-shadow:6px 6px 0 #ff4d3d;transform:rotate(-2deg);transform-origin:left bottom}
+.top::before{content:"Афиша кампуса";order:2;align-self:center;background:var(--coral);color:#fff;padding:6px 16px;border-radius:999px;font:800 13px Unbounded,sans-serif;transform:rotate(4deg);box-shadow:4px 4px 0 var(--sun)}
+.ecg{filter:drop-shadow(0 0 8px #ff4d3d)}
+.ticket{filter:drop-shadow(6px 6px 0 #0a0660)}
+.ticket:hover{filter:drop-shadow(9px 9px 0 #ff4d3d)}
+.controls{background:#0a066055;border:2px solid #e9e4ff44;border-radius:var(--r);padding:14px;backdrop-filter:blur(6px)}
+button{transition:transform .12s}button:active{transform:scale(.95)}
+button.hot{box-shadow:3px 3px 0 var(--sun)}
+.state{background:#0a066066;border:2px dashed #e9e4ff66;border-radius:var(--r)}
+</style></head>
+<body>
+  <header>
+    <div class="top"><h1>Campus<br>Pulse</h1><div id="auth"></div></div>
+    <svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30H180l10-6 10 6h20l8-28 12 54 10-26h30l8-4 8 4H600" />
+    </svg>
+  </header>
+  <main>
+    <nav id="tabs"><button data-tab="all" class="on">Афиша</button><button data-tab="my">Мои события</button><button id="new" class="hot">Новое событие</button></nav>
+    <section class="controls">
+      <input id="q" type="search" placeholder="Поиск по названию" aria-label="Поиск" />
+      <select id="cat" aria-label="Категория"></select>
+      <select id="sort" aria-label="Сортировка"><option value="asc">Сначала ближайшие</option><option value="desc">Сначала поздние</option></select>
+      <label class="sw"><input id="future" type="checkbox" checked /> Только будущие</label>
+    </section>
+    <section id="list" aria-live="polite"></section>
+  </main>
+  <dialog id="dlg"></dialog>
+  <div id="toast" role="status"></div>
+  <script>
+const supabase = (function(){
+// Локальная «база» в localStorage браузера. Интерфейс совпадает с supabase-js, остальной код не меняется.
+// ТОЛЬКО ДЛЯ ДЕМО: данные видны лишь в этом браузере, пароли хранятся открыто.
+const K = 'cp_';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(K + k)) ?? d; } catch { return d; } };
+const save = (k, v) => localStorage.setItem(K + k, JSON.stringify(v));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
+let session = load('session', null);
+const listeners = [];
+const emit = () => listeners.forEach((f) => f('CHANGE', session));
+
+if (!load('events', null)) {
+  const demo = 'demo-user', d = (n) => new Date(Date.now() + n * 864e5).toISOString();
+  const mk = (title, description, category, n, location, cover_style) => ({ id: uid(), creator_id: demo, title, description, category,
+    starts_at: d(n), location, cover_style, status: 'published', created_at: new Date().toISOString() });
+  save('events', [
+    mk('Хакатон первокурсников', 'Сутки кода, пицца и менторы из индустрии', 'Технологии', 10, 'Аудитория 301', 'coral'),
+    mk('Вечер живой музыки', 'Студенческие группы играют свои песни в холле', 'Музыка', 5, 'Актовый зал', 'sun'),
+    mk('Турнир по мини-футболу', 'Командный турнир между факультетами кампуса', 'Спорт', 14, 'Стадион кампуса', 'mint'),
+    mk('Выставка студенческих работ', 'Работы студентов-дизайнеров и фотографов', 'Искусство', 20, 'Галерея, 2 этаж', 'pink'),
+  ]);
+}
+const CATS = ['Учёба', 'Спорт', 'Музыка', 'Технологии', 'Искусство', 'Досуг'];
+const fail = (message, code) => ({ data: null, error: { message, code } });
+const ok = (data) => ({ data, error: null });
+
+function validate(r, creating) {
+  if (r.title !== undefined && (r.title.length < 5 || r.title.length > 80)) return 'Название: от 5 до 80 символов';
+  if (r.description !== undefined && (r.description.length < 15 || r.description.length > 600)) return 'Описание: от 15 до 600 символов';
+  if (r.category !== undefined && !CATS.includes(r.category)) return 'Недопустимая категория';
+  if (r.location !== undefined && !r.location) return 'Укажите место';
+  if (creating && new Date(r.starts_at) <= new Date()) return 'Дата события должна быть в будущем';
+  return null;
+}
+
+function table(name) {
+  const q = { op: 'select', filters: [], row: null };
+  const api = {
+    select() { q.op = 'select'; return api; },
+    insert(r) { q.op = 'insert'; q.row = r; return api; },
+    update(r) { q.op = 'update'; q.row = r; return api; },
+    delete() { q.op = 'delete'; return api; },
+    eq(c, v) { q.filters.push([c, v]); return api; },
+    then(res, rej) { return Promise.resolve(run()).then(res, rej); },
+  };
+  function run() {
+    const me = session?.user?.id;
+    const match = (r) => q.filters.every(([c, v]) => r[c] === v);
+    const members = load('event_members', []);
+    if (name === 'event_counts') {
+      const c = {}; members.forEach((r) => (c[r.event_id] = (c[r.event_id] || 0) + 1));
+      return ok(Object.entries(c).map(([event_id, cnt]) => ({ event_id, cnt })));
+    }
+    if (name === 'events') {
+      const rows = load('events', []);
+      if (q.op === 'select') return ok(rows.filter((r) => r.status === 'published' || r.creator_id === me));
+      if (!me) return fail('Нужно войти в аккаунт');
+      if (q.op === 'insert') {
+        const e = validate(q.row, true); if (e) return fail(e);
+        rows.push({ status: 'published', cover_style: 'coral', ...q.row, id: uid(), creator_id: me, created_at: new Date().toISOString() });
+        save('events', rows); return ok(null);
+      }
+      if (q.op === 'update') {
+        const hit = rows.filter((r) => match(r) && r.creator_id === me);
+        for (const r of hit) {
+          const changed = q.row.starts_at && q.row.starts_at !== r.starts_at;
+          const e = validate(q.row, changed); if (e) return fail(e);
+          Object.assign(r, q.row);
+        }
+        save('events', rows); return ok(null);
+      }
+      if (q.op === 'delete') {
+        const gone = rows.filter((r) => match(r) && r.creator_id === me).map((r) => r.id);
+        save('events', rows.filter((r) => !gone.includes(r.id)));
+        save('event_members', members.filter((m) => !gone.includes(m.event_id))); return ok(null);
+      }
+    }
+    if (name === 'event_members') {
+      if (!me) return q.op === 'select' ? ok([]) : fail('Нужно войти в аккаунт');
+      if (q.op === 'select') return ok(members.filter((r) => r.user_id === me));
+      if (q.op === 'insert') {
+        const ev = load('events', []).find((x) => x.id === q.row.event_id);
+        if (!ev || ev.status !== 'published') return fail('Запись недоступна: событие не опубликовано или отменено');
+        if (new Date(ev.starts_at) <= new Date()) return fail('Запись недоступна: событие уже началось');
+        if (members.some((m) => m.event_id === ev.id && m.user_id === me)) return fail('duplicate', '23505');
+        members.push({ event_id: ev.id, user_id: me, joined_at: new Date().toISOString() });
+        save('event_members', members); return ok(null);
+      }
+      if (q.op === 'delete') { save('event_members', members.filter((r) => !(match(r) && r.user_id === me))); return ok(null); }
+    }
+    return fail('Неизвестная операция');
+  }
+  return api;
+}
+
+return {
+  from: table,
+  auth: {
+    async signUp({ email, password }) {
+      const users = load('users', []);
+      if (password.length < 6) return { error: { message: 'Password should be at least 6 characters' } };
+      if (users.some((u) => u.email === email)) return { error: { message: 'User already registered' } };
+      const u = { id: uid(), email, password }; users.push(u); save('users', users);
+      session = { user: { id: u.id, email } }; save('session', session); emit(); return { error: null };
+    },
+    async signInWithPassword({ email, password }) {
+      const u = load('users', []).find((x) => x.email === email && x.password === password);
+      if (!u) return { error: { message: 'Invalid login credentials' } };
+      session = { user: { id: u.id, email } }; save('session', session); emit(); return { error: null };
+    },
+    async signOut() { session = null; save('session', null); emit(); },
+    onAuthStateChange(cb) { listeners.push(cb); setTimeout(() => cb('INITIAL_SESSION', session), 0); return { data: { subscription: { unsubscribe() {} } } }; },
+  },
+};
+
+})();
+
+const CATS = ['Учёба', 'Спорт', 'Музыка', 'Технологии', 'Искусство', 'Досуг'];
+const COVERS = { coral: 'Коралл', sun: 'Солнце', mint: 'Мята', pink: 'Розовый' };
+const STATUSES = { published: 'Опубликовано', draft: 'Черновик', cancelled: 'Отменено' };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const st = { user: null, events: [], counts: {}, mine: new Set(), tab: 'all', q: '', cat: '', sort: 'asc', future: true, state: 'loading' };
+const dt = (d) => new Date(d).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+function toast(m, bad) {
+  const t = $('#toast'); t.textContent = m; t.className = 'show' + (bad ? ' bad' : '');
+  setTimeout(() => (t.className = ''), 3200);
+}
+function human(err) {
+  const m = err?.message || '';
+  if (/Invalid login/i.test(m)) return 'Неверный email или пароль';
+  if (/fetch|network/i.test(m)) return 'Нет связи с сервером. Проверьте интернет и повторите';
+  if (err?.code === '23505') return 'Вы уже записаны на это событие';
+  if (/already registered/i.test(m)) return 'Этот email уже зарегистрирован';
+  if (/at least 6/i.test(m)) return 'Пароль — минимум 6 символов';
+  return m || 'Что-то пошло не так';
+}
+
+async function load() {
+  st.state = 'loading'; render();
+  try {
+    const [e, c] = await Promise.all([supabase.from('events').select('*'), supabase.from('event_counts').select('*')]);
+    if (e.error || c.error) throw e.error || c.error;
+    st.events = e.data;
+    st.counts = Object.fromEntries(c.data.map((r) => [r.event_id, r.cnt]));
+    st.mine = new Set();
+    if (st.user) {
+      const m = await supabase.from('event_members').select('event_id');
+      if (m.error) throw m.error;
+      st.mine = new Set(m.data.map((r) => r.event_id));
+    }
+    st.state = 'ok';
+  } catch { st.state = 'error'; }
+  render();
+}
+
+function visible() {
+  let l = st.events.filter((e) => (st.tab === 'my' ? e.creator_id === st.user?.id : e.status === 'published'));
+  if (st.q) l = l.filter((e) => e.title.toLowerCase().includes(st.q.toLowerCase()));
+  if (st.cat) l = l.filter((e) => e.category === st.cat);
+  if (st.future && st.tab !== 'my') l = l.filter((e) => new Date(e.starts_at) > new Date());
+  const k = st.sort === 'asc' ? 1 : -1;
+  return l.sort((a, b) => (new Date(a.starts_at) - new Date(b.starts_at)) * k);
+}
+
+function render() {
+  $('#auth').innerHTML = st.user
+    ? `<span>${esc(st.user.email)}</span><button id="out">Выйти</button>`
+    : `<button id="in">Войти</button><button id="up" class="hot">Регистрация</button>`;
+  $('#in')?.addEventListener('click', () => authDlg('in'));
+  $('#up')?.addEventListener('click', () => authDlg('up'));
+  $('#out')?.addEventListener('click', () => supabase.auth.signOut());
+  document.querySelectorAll('#tabs [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === st.tab));
+  const L = $('#list');
+  if (st.state === 'loading') return (L.innerHTML = '<div class="state">Ловим пульс…</div>');
+  if (st.state === 'error') {
+    L.innerHTML = '<div class="state">Нет связи<p>Не удалось загрузить события. Проверьте интернет.</p><button id="retry">Повторить</button></div>';
+    return $('#retry').addEventListener('click', load);
+  }
+  if (st.tab === 'my' && !st.user) return (L.innerHTML = '<div class="state">Войдите, чтобы увидеть свои события</div>');
+  const v = visible();
+  if (!v.length) return (L.innerHTML = '<div class="state">Здесь пока тихо<p>Измените фильтры или создайте своё событие.</p></div>');
+  L.innerHTML = v.map((e) => {
+    const d = new Date(e.starts_at);
+    return `<article class="ticket ${esc(e.cover_style)}" data-id="${e.id}" tabindex="0">
+      ${st.mine.has(e.id) ? '<span class="stamp">Вы записаны</span>' : ''}
+      <div class="stub"><b>${d.getDate()}</b><span>${d.toLocaleString('ru-RU', { month: 'short' })}</span></div>
+      <div class="body"><span class="tag">${esc(e.category)}</span><h3>${esc(e.title)}</h3>
+        <div class="meta">${dt(e.starts_at)} · ${esc(e.location)}</div>
+        <div class="foot"><span>${st.counts[e.id] || 0} идут</span><span>${e.status !== 'published' ? STATUSES[e.status] : ''}</span></div></div></article>`;
+  }).join('');
+  L.querySelectorAll('.ticket').forEach((el) => {
+    const open = () => details(el.dataset.id);
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (k) => k.key === 'Enter' && open());
+  });
+}
+
+const dlg = $('#dlg');
+const show = (html) => { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); };
+const close = () => dlg.close();
+
+function authDlg(mode) {
+  const up = mode === 'up';
+  show(`<h2>${up ? 'Регистрация' : 'Вход'}</h2>
+    <label>Email<input id="em" type="email" autocomplete="email"></label>
+    <label>Пароль<input id="pw" type="password" autocomplete="${up ? 'new-password' : 'current-password'}"></label>
+    <div class="err" id="err"></div>
+    <div class="row"><button id="go" class="hot">${up ? 'Создать аккаунт' : 'Войти'}</button><button id="x">Закрыть</button></div>`);
+  $('#x').onclick = close;
+  $('#go').onclick = async () => {
+    const email = $('#em').value.trim(), password = $('#pw').value;
+    if (!email || !password) return ($('#err').textContent = 'Заполните email и пароль');
+    try {
+      const { error } = up ? await supabase.auth.signUp({ email, password }) : await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      close(); toast(up ? 'Аккаунт создан' : 'Вы вошли');
+    } catch (e) { $('#err').textContent = human(e); }
+  };
+}
+
+function details(id) {
+  const e = st.events.find((x) => x.id === id); if (!e) return;
+  const mine = st.mine.has(id), own = st.user?.id === e.creator_id;
+  const canJoin = e.status === 'published' && new Date(e.starts_at) > new Date();
+  show(`<h2>${esc(e.title)}</h2><p><b>${esc(e.category)}</b> · ${dt(e.starts_at)} · ${esc(e.location)}</p>
+    <p>${esc(e.description)}</p><p>Идут: <b>${st.counts[id] || 0}</b> · ${STATUSES[e.status]}</p>
+    <div class="row">${!st.user ? '<button id="login" class="hot">Войдите, чтобы записаться</button>'
+      : mine ? '<button id="leave">Отменить запись</button>'
+      : canJoin ? '<button id="join" class="hot">Записаться</button>' : '<span class="err">Запись закрыта</span>'}
+      ${own ? '<button id="edit">Изменить</button><button id="del">Удалить</button>' : ''}<button id="x">Закрыть</button></div>`);
+  $('#x').onclick = close;
+  $('#login')?.addEventListener('click', () => authDlg('in'));
+  $('#join')?.addEventListener('click', async () => {
+    const { error } = await supabase.from('event_members').insert({ event_id: id });
+    error ? toast(human(error), true) : (toast('Вы записаны'), close(), load());
+  });
+  $('#leave')?.addEventListener('click', async () => {
+    const { error } = await supabase.from('event_members').delete().eq('event_id', id).eq('user_id', st.user.id);
+    error ? toast(human(error), true) : (toast('Запись отменена'), close(), load());
+  });
+  $('#edit')?.addEventListener('click', () => form(e));
+  $('#del')?.addEventListener('click', async () => {
+    if (!confirm('Удалить событие безвозвратно?')) return;
+    const { error } = await supabase.from('events').delete().eq('id', id);
+    error ? toast(human(error), true) : (toast('Событие удалено'), close(), load());
+  });
+}
+
+function form(e = null) {
+  if (!st.user) return authDlg('in');
+  const local = e ? new Date(new Date(e.starts_at) - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';
+  const opts = (o, cur) => Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v}</option>`).join('');
+  show(`<h2>${e ? 'Изменить событие' : 'Новое событие'}</h2>
+    <label>Название (5–80)<input id="f-t" maxlength="80" value="${esc(e?.title)}"></label>
+    <label>Описание (15–600)<textarea id="f-d" rows="3" maxlength="600">${esc(e?.description)}</textarea></label>
+    <label>Категория<select id="f-c">${CATS.map((c) => `<option ${c === e?.category ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+    <label>Дата и время<input id="f-s" type="datetime-local" value="${local}"></label>
+    <label>Место<input id="f-l" value="${esc(e?.location)}"></label>
+    <label>Цвет билета<select id="f-v">${opts(COVERS, e?.cover_style)}</select></label>
+    <label>Статус<select id="f-st">${opts(STATUSES, e?.status || 'published')}</select></label>
+    <div class="err" id="err"></div>
+    <div class="row"><button id="save" class="hot">Сохранить</button><button id="x">Закрыть</button></div>`);
+  $('#x').onclick = close;
+  $('#save').onclick = async () => {
+    const row = { title: $('#f-t').value.trim(), description: $('#f-d').value.trim(), category: $('#f-c').value,
+      location: $('#f-l').value.trim(), cover_style: $('#f-v').value, status: $('#f-st').value };
+    const when = $('#f-s').value;
+    const err = (m) => ($('#err').textContent = m);
+    if (row.title.length < 5 || row.title.length > 80) return err('Название: от 5 до 80 символов');
+    if (row.description.length < 15 || row.description.length > 600) return err('Описание: от 15 до 600 символов');
+    if (!row.location) return err('Укажите место');
+    if (!when) return err('Укажите дату и время');
+    if (new Date(when) <= new Date() && (!e || new Date(when).toISOString() !== e.starts_at)) return err('Дата не может быть в прошлом');
+    row.starts_at = new Date(when).toISOString();
+    const { error } = e ? await supabase.from('events').update(row).eq('id', e.id) : await supabase.from('events').insert(row);
+    if (error) return err(human(error));
+    toast(e ? 'Изменения сохранены' : 'Событие создано'); close(); load();
+  };
+}
+
+$('#cat').innerHTML = '<option value="">Все категории</option>' + CATS.map((c) => `<option>${c}</option>`).join('');
+$('#q').oninput = (e) => { st.q = e.target.value; render(); };
+$('#cat').onchange = (e) => { st.cat = e.target.value; render(); };
+$('#sort').onchange = (e) => { st.sort = e.target.value; render(); };
+$('#future').onchange = (e) => { st.future = e.target.checked; render(); };
+$('#new').onclick = () => form();
+document.querySelectorAll('#tabs [data-tab]').forEach((b) => (b.onclick = () => { st.tab = b.dataset.tab; render(); }));
+supabase.auth.onAuthStateChange((_ev, session) => { st.user = session?.user ?? null; load(); });
+
+</script>
+</body>
+</html>
